@@ -1,0 +1,42 @@
+// InterviewLab design tokens — light, restrained, deep-blue accent.
+$il-bg: #f5f6f8;
+$il-surface: #ffffff;
+$il-surface-alt: #fafbfc;
+$il-border: #e6e8ec;
+$il-border-strong: #d6dae1;
+$il-text: #141a24;
+$il-text-secondary: #4b5563;
+$il-text-muted: #8a919c;
+$il-brand: #1f3a8a;
+$il-brand-strong: #172e6e;
+$il-brand-soft: #eef2f9;
+$il-success: #15803d;
+$il-success-soft: #eaf6ee;
+$il-warning: #b45309;
+$il-warning-soft: #fdf4e7;
+$il-danger: #b91c1c;
+$il-danger-soft: #fdeeee;
+
+$il-radius-sm: 6px;
+$il-radius: 10px;
+$il-radius-lg: 14px;
+
+$il-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+$il-shadow-md: 0 6px 18px rgba(16, 24, 40, 0.08);
+
+$il-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+  'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+$il-mono: 'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', monospace;
+
+@mixin il-card {
+  background: $il-surface;
+  border: 1px solid $il-border;
+  border-radius: $il-radius;
+  box-shadow: $il-shadow-sm;
+}
+
+@mixin il-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,287 @@
+@use './tokens' as *;
+
+:root {
+  --el-color-primary: #{$il-brand};
+  --el-color-primary-light-3: #4b62a8;
+  --el-color-primary-light-5: #7186bd;
+  --el-color-primary-light-7: #a9b6d5;
+  --el-color-primary-light-8: #c8d0e3;
+  --el-color-primary-light-9: #eef2f9;
+  --el-color-primary-dark-2: #{$il-brand-strong};
+  --el-color-success: #{$il-success};
+  --el-color-warning: #{$il-warning};
+  --el-color-danger: #{$il-danger};
+  --el-color-error: #{$il-danger};
+  --el-text-color-primary: #{$il-text};
+  --el-text-color-regular: #{$il-text-secondary};
+  --el-text-color-secondary: #{$il-text-muted};
+  --el-border-color: #{$il-border};
+  --el-border-color-light: #{$il-border};
+  --el-border-color-lighter: #eef0f3;
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-font-family: #{$il-font};
+  --el-bg-color: #{$il-surface};
+  --el-fill-color-blank: #{$il-surface};
+  --il-bg: #{$il-bg};
+  --il-border: #{$il-border};
+  --il-text-muted: #{$il-text-muted};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: $il-font;
+  color: $il-text;
+  background: $il-bg;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: $il-brand;
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d3d7de;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b9bfc9;
+  background-clip: content-box;
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+// ---------------------------------------------------------------- utilities
+.page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 32px 64px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  @include il-card;
+  padding: 22px 24px;
+}
+
+.card--flush {
+  padding: 0;
+}
+
+.muted {
+  color: $il-text-muted;
+}
+
+.secondary {
+  color: $il-text-secondary;
+}
+
+.mono {
+  font-family: $il-mono;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: $il-text;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-note {
+  font-size: 12.5px;
+  color: $il-text-muted;
+  margin-top: 4px;
+}
+
+.il-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1;
+  background: #f1f3f6;
+  color: $il-text-secondary;
+  border: 1px solid #e8eaee;
+  white-space: nowrap;
+
+  &.is-brand {
+    background: $il-brand-soft;
+    color: $il-brand;
+    border-color: #dbe3f4;
+  }
+  &.is-success {
+    background: $il-success-soft;
+    color: $il-success;
+    border-color: #d5ecdc;
+  }
+  &.is-warning {
+    background: $il-warning-soft;
+    color: $il-warning;
+    border-color: #f3e3c8;
+  }
+  &.is-danger {
+    background: $il-danger-soft;
+    color: $il-danger;
+    border-color: #f2d6d6;
+  }
+}
+
+.il-divider {
+  height: 1px;
+  background: $il-border;
+  border: 0;
+  margin: 18px 0;
+}
+
+.il-empty {
+  padding: 44px 20px;
+  text-align: center;
+  color: $il-text-muted;
+  font-size: 13px;
+
+  strong {
+    display: block;
+    color: $il-text-secondary;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+}
+
+.il-kv {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px 12px;
+  font-size: 13px;
+
+  dt {
+    color: $il-text-muted;
+  }
+  dd {
+    margin: 0;
+    color: $il-text;
+    overflow-wrap: anywhere;
+  }
+}
+
+// ------------------------------------------------------- Element Plus polish
+.el-button {
+  font-weight: 500;
+}
+
+.el-button--primary {
+  --el-button-bg-color: #{$il-brand};
+  --el-button-border-color: #{$il-brand};
+  --el-button-hover-bg-color: #2a4a9e;
+  --el-button-hover-border-color: #2a4a9e;
+  --el-button-active-bg-color: #{$il-brand-strong};
+}
+
+.el-card {
+  --el-card-border-color: #{$il-border};
+  --el-card-border-radius: #{$il-radius};
+  box-shadow: $il-shadow-sm !important;
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  box-shadow: 0 0 0 1px $il-border inset;
+}
+
+.el-table {
+  --el-table-header-bg-color: #{$il-surface-alt};
+  --el-table-border-color: #f0f2f5;
+  --el-table-row-hover-bg-color: #fafbfd;
+  font-size: 13px;
+
+  th.el-table__cell {
+    font-weight: 600;
+    color: $il-text-secondary;
+  }
+}
+
+.el-dialog {
+  border-radius: $il-radius-lg;
+  padding: 0;
+  overflow: hidden;
+
+  .el-dialog__header {
+    padding: 20px 24px 0;
+    margin-right: 0;
+  }
+  .el-dialog__body {
+    padding: 18px 24px;
+  }
+  .el-dialog__footer {
+    padding: 8px 24px 20px;
+  }
+}
+
+.el-message-box {
+  border-radius: $il-radius-lg;
+}
+
+.el-tag {
+  border-radius: 5px;
+}
+
+.el-alert {
+  border-radius: 8px;
+}
+
+.el-collapse {
+  --el-collapse-border-color: #{$il-border};
+}

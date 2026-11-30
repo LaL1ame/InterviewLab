@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local data (never commit interview data or credentials)
+data/*.db
+data/*.db-*
+data/*.log
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Environment / IDE
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Test artefacts
+docs/screenshots/e2e-failure.png
+
+# Distribution artefacts
+dist-package/
+*.zip
